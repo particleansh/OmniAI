@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">OmniAI</string>
+    <string name="auth_tagline">Everything Google AI — free, unified, synced.</string>
+    <string name="auth_sign_in_google">Continue with Google</string>
+    <string name="auth_disclaimer">Uses Firebase AI Logic, App Check, Google Sign-In, and Cloud Firestore with zero API keys.</string>
+    <string name="tab_chat">Chat</string>
+    <string name="tab_vision">Vision</string>
+    <string name="tab_studio">Studio</string>
+    <string name="tab_hub">Hub</string>
+    <string name="chat_placeholder">Ask anything in English, Hindi, or Hinglish…</string>
+    <string name="new_chat">New chat</string>
+    <string name="send_message">Send message</string>
+    <string name="voice_input">Voice input</string>
+    <string name="attach_image">Attach image</string>
+    <string name="read_aloud">Read aloud</string>
+    <string name="stop_speaking">Stop speaking</string>
+    <string name="copy_text">Copy text</string>
+    <string name="share_text">Share text</string>
+    <string name="vision_pick_photo">Pick Photo or Screenshot</string>
+    <string name="vision_analyze">Analyze with Gemini</string>
+    <string name="vision_empty_title">Visual Intelligence Lab</string>
+    <string name="vision_empty_desc">Select any photo, handwritten note, math equation, receipt, or code screenshot using the zero-permission Android Photo Picker.</string>
+    <string name="studio_header_title">AI Studio Tools</string>
+    <string name="studio_header_subtitle">Structured JSON outputs powered by free Gemini models</string>
+    <string name="studio_generate">Generate</string>
+    <string name="studio_saved_prompts">Saved Prompts</string>
+    <string name="hub_title">Google AI Hub</string>
+    <string name="hub_sign_out">Sign out</string>
+    <string name="hub_free_stack">Integrated Free Stack</string>
+    <string name="hub_cloud_chats">Cloud Chat History</string>
+    <string name="hub_empty_chats">Your synced chats will appear here automatically after your first message.</string>
+    <string name="hub_appearance">Appearance</string>
+</resources>

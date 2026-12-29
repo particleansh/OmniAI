@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A user-owned AI chat session synced in Firestore.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the conversation owner." },
+        "title": { "type": "string", "description": "Short display title of the conversation (1-120 chars)." },
+        "modelName": { "type": "string", "description": "Active Gemini model ID used in this session." },
+        "personaName": { "type": "string", "description": "Active AI persona label." },
+        "lastPreview": { "type": "string", "description": "Short preview snippet of the latest message." },
+        "messageCount": { "type": "integer", "description": "Count of stored messages in this conversation." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last activity timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "modelName", "personaName", "lastPreview", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessageRecord": {
+      "title": "ChatMessageRecord",
+      "description": "A single message turn inside a user-owned conversation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the message owner." },
+        "role": { "type": "string", "enum": ["user", "model"], "description": "Sender role." },
+        "text": { "type": "string", "description": "Message text content (1-20000 chars)." },
+        "modelUsed": { "type": "string", "description": "Optional Gemini model ID that generated the response." },
+        "hasAttachment": { "type": "boolean", "description": "Whether the turn included an image attachment." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Message creation timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "role", "text", "createdAt"]
+    },
+    "SavedPrompt": {
+      "title": "SavedPrompt",
+      "description": "A reusable prompt template saved by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the prompt owner." },
+        "title": { "type": "string", "description": "Prompt title (1-100 chars)." },
+        "promptText": { "type": "string", "description": "Prompt body (1-4000 chars)." },
+        "category": { "type": "string", "enum": ["General", "Coding", "Study", "Writing", "Translation", "Voice"], "description": "Prompt category." },
+        "systemInstruction": { "type": "string", "description": "Optional persona/system instruction override." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last update timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "promptText", "category", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "User-isolated AI chat conversations."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessageRecord" },
+      "description": "User-isolated message turns within a conversation."
+    },
+    "/users/{userId}/prompts/{promptId}": {
+      "schema": { "$ref": "#/entities/SavedPrompt" },
+      "description": "User-isolated reusable prompt templates and personas."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "OmniAI",
+  "description": "All-in-one AI assistant powered by free Google Gemini models, vision analysis, voice input/output, structured AI tools, and Google-synced cloud history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
